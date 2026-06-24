@@ -67,8 +67,16 @@ Operator Network (`net/LeaderboardClient.java`), which then shows your global
 rank and the in-game top 5. Submission is optional and never blocks restart; if
 the server is not running you get a friendly message instead of a crash.
 
-The server URL defaults to `http://localhost:8000` (`LeaderboardClient.baseUrl`).
-Start the web app first (`cd ../web && php -S localhost:8000`) for live scores.
+The server URL defaults to `http://127.0.0.1:8000` (`LeaderboardClient.baseUrl`).
+Start the web app first, on the matching IPv4 address, for live scores:
+
+```
+cd ../web && php -S 127.0.0.1:8000
+```
+
+Use `127.0.0.1`, not `localhost`: on Windows, `php -S localhost:8000` often
+binds IPv6 (`::1`) only, while the game's HTTP client uses IPv4, which then
+fails to connect. The browser still works either way at http://127.0.0.1:8000 .
 
 ## Status
 
