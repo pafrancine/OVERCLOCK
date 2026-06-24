@@ -29,8 +29,15 @@ import java.net.URLEncoder;
  */
 public final class LeaderboardClient {
 
-    /** Where the Operator Network lives. Matches `php -S localhost:8000` in /web. */
-    public static String baseUrl = "http://localhost:8000";
+    /**
+     * Where the Operator Network lives. Uses the literal IPv4 loopback
+     * (not "localhost") on purpose: PHP's built-in server often binds only
+     * IPv6 (::1) on Windows when started as `localhost`, while the Java HTTP
+     * client resolves "localhost" to IPv4 (127.0.0.1) first, which then gets
+     * "connection refused". Pinning both sides to 127.0.0.1 avoids the mismatch.
+     * Run the web app to match with: `php -S 127.0.0.1:8000`.
+     */
+    public static String baseUrl = "http://127.0.0.1:8000";
 
     private LeaderboardClient() {}
 
@@ -83,7 +90,7 @@ public final class LeaderboardClient {
             @Override
             public void failed(Throwable t) {
                 Gdx.app.postRunnable(() ->
-                        listener.onFailure("Could not reach the Operator Network. Is `php -S localhost:8000` running?"));
+                        listener.onFailure("Could not reach the Operator Network. Is `php -S 127.0.0.1:8000` running?"));
             }
 
             @Override
