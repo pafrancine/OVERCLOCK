@@ -26,6 +26,9 @@ public class OverclockGame extends Game {
     /** Carries the last run's result from GameScreen to GameOverScreen. */
     public RunResult lastRun = new RunResult();
 
+    /** Remembered pilot name so it carries between runs in one session. */
+    public String pilotName = "";
+
     @Override
     public void create() {
         batch = new SpriteBatch();
