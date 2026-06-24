@@ -23,12 +23,13 @@ Requires a JDK 17 or newer. The Gradle wrapper downloads everything else on firs
 java -jar lwjgl3/build/libs/OVERCLOCK-1.0.0.jar
 ```
 
-## Controls (current scaffold)
+## Controls
 
 | Screen | Keys |
 |---|---|
 | Title | `ENTER` start, `I` instructions, `C` credits, `ESC` quit |
-| Gameplay | `WASD` move + mouse aim (coming next phase). `K` simulate death, `ESC` abort |
+| Gameplay | `WASD` move, mouse to aim (auto-fire). `ESC` abort to title |
+| Level up | `1` / `2` / `3` to pick an upgrade |
 | Game over | `R` run again, `T` title |
 
 ## Project structure
@@ -50,6 +51,15 @@ game/
 - **In-game AI:** hand-rolled steering (seek + separation, flee on one enemy type) plus wave scaling as dynamic difficulty. Explainable, no black box.
 - **Audio + credits + smooth performance:** SFX, a credits screen (present), 60 FPS 2D rendering.
 
+## Gameplay systems (implemented)
+
+- **Player** (`entities/Player.java`): WASD movement clamped to the arena, mouse aim, auto-fire on a cooldown, i-frames on hit.
+- **Enemies + steering AI** (`entities/Enemy.java`, `systems/Steering.java`): three archetypes built from hand-rolled seek + separation. GRUNT (chaser), SWARM (fast, heavy separation), WISP (the flee type: hovers at mid-range, flees when cornered). No pathfinding library.
+- **Wave spawner + overclock ramp** (`systems/WaveManager.java`): the dynamic difficulty. Spawn rate, enemy stats, and the type mix all scale off a single run clock. Pooled enemies, hard cap for stable frame time.
+- **Combat**: pooled bullets with pierce, circle-overlap collisions, contact damage.
+- **Leveling + upgrades** (`systems/Upgrade.java`): every few kills the world freezes and offers 3 of 7 upgrades (fire rate, damage, pierce, move/projectile speed, max HP, repair).
+- **Particles** (`fx/Particles.java`): muzzle flashes, hit sparks, death bursts.
+
 ## Status
 
-Scaffold stage: full screen/state flow is implemented and runnable. Gameplay systems (player controller, wave spawner, steering AI, combat, particles, upgrades) are built next on `feat/game-core`.
+Game core complete and runnable. Next: audio (SFX), swapping the hand-rolled particles for LibGDX particle-editor effects (course-tech polish), then the HTTP score submission to the Operator Network.
