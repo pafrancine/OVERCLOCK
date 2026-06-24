@@ -1,0 +1,9 @@
+// Platform-agnostic game code. Pure LibGDX, no desktop/Android specifics here.
+apply plugin: 'java-library'
+
+java.sourceCompatibility = 17
+java.targetCompatibility = 17
+
+dependencies {
+    api "com.badlogicgames.gdx:gdx:$gdxVersion"
+}

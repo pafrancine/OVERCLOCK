@@ -1,0 +1,59 @@
+package com.overclock.game;
+
+import com.badlogic.gdx.Game;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.overclock.game.screens.TitleScreen;
+
+/**
+ * Entry point for OVERCLOCK. Extends {@link Game} so it can swap between
+ * screens (Title -> Game -> GameOver, plus Instructions and Credits).
+ *
+ * Shared, expensive-to-create resources (batch, shape renderer, font) live
+ * here and are reused by every screen, then disposed once at shutdown.
+ */
+public class OverclockGame extends Game {
+
+    /** Logical design resolution. Screens render against this and the viewport scales it. */
+    public static final float WORLD_WIDTH = 1280f;
+    public static final float WORLD_HEIGHT = 720f;
+
+    public SpriteBatch batch;
+    public ShapeRenderer shapes;
+    public BitmapFont font;
+
+    /** Carries the last run's result from GameScreen to GameOverScreen. */
+    public RunResult lastRun = new RunResult();
+
+    @Override
+    public void create() {
+        batch = new SpriteBatch();
+        shapes = new ShapeRenderer();
+        font = new BitmapFont();
+        font.getData().setScale(1.5f);
+        setScreen(new TitleScreen(this));
+    }
+
+    @Override
+    public void dispose() {
+        if (getScreen() != null) {
+            getScreen().dispose();
+        }
+        batch.dispose();
+        shapes.dispose();
+        font.dispose();
+    }
+
+    /**
+     * Simple value holder for a finished run. Populated by GameScreen,
+     * read by GameOverScreen, and later posted to the Operator Network.
+     */
+    public static class RunResult {
+        public float timeSurvived = 0f; // seconds
+        public int wave = 0;
+        public int kills = 0;
+        public String difficulty = "normal";
+        public boolean victory = false;
+    }
+}

@@ -1,0 +1,26 @@
+// Root build for OVERCLOCK. Shared config for every subproject.
+buildscript {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+        google()
+    }
+}
+
+allprojects {
+    apply plugin: 'eclipse'
+
+    version = '1.0.0'
+    ext {
+        appName = 'OVERCLOCK'
+        // LibGDX version. 1.13.x is the current stable line.
+        gdxVersion = '1.13.1'
+    }
+
+    repositories {
+        mavenCentral()
+        google()
+        maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
+        maven { url 'https://oss.sonatype.org/content/repositories/releases/' }
+    }
+}

@@ -1,0 +1,3 @@
+# Game assets live here (sprites, particle effects, SFX).
+# This is the working directory for `./gradlew lwjgl3:run`, so paths in code
+# (e.g. Gdx.files.internal("sfx/shoot.wav")) are relative to this folder.

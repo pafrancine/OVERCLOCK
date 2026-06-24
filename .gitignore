@@ -1,0 +1,26 @@
+# --- Gradle / build outputs ---
+.gradle/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+out/
+bin/
+
+# --- Java ---
+*.class
+*.log
+hs_err_pid*
+
+# --- OS noise ---
+.DS_Store
+Thumbs.db
+
+# --- IDE (keep shared run/module config out of the way; AGENTS.md is tracked) ---
+*.iml
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/caches/
+
+# --- PHP local ---
+web/php_errors.log

@@ -1,0 +1,34 @@
+package com.overclock.game.screens;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.overclock.game.OverclockGame;
+
+/** Credits screen. Returns to the title. */
+public class CreditsScreen extends BaseScreen {
+
+    public CreditsScreen(OverclockGame game) {
+        super(game);
+    }
+
+    @Override
+    public void render(float delta) {
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)
+                || Gdx.input.isKeyJustPressed(Input.Keys.BACKSPACE)) {
+            game.setScreen(new TitleScreen(game));
+            dispose();
+            return;
+        }
+
+        beginFrame();
+        game.batch.begin();
+        drawCentered("CREDITS", 580f, NEON);
+        drawCentered("OVERCLOCK", 500f, HOT);
+        drawCentered("a combined final for CGM 328 and CIS 333", 450f, DIM);
+        drawCentered("design / code / art / audio:  [Your Name]", 390f, DIM);
+        drawCentered("engine:  libGDX", 350f, DIM);
+        drawCentered("SFX:  [source / freesound.org, attributed in /web README]", 310f, DIM);
+        drawCentered("[ESC]  back", 200f, HOT);
+        game.batch.end();
+    }
+}
