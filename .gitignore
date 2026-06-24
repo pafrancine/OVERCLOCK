@@ -22,5 +22,10 @@ Thumbs.db
 .idea/shelf/
 .idea/caches/
 
+# Android Studio generates these under game/ when you open it as a project.
+# local.properties holds a machine-specific SDK path and must never be tracked.
+game/.idea/
+local.properties
+
 # --- PHP local ---
 web/php_errors.log
