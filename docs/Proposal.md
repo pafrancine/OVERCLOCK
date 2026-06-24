@@ -1,9 +1,7 @@
 # Project Proposal: OVERCLOCK
 
-*Combined final for CGM 328 (Java and LibGDX game) and CIS 333 (PHP web companion), approved by the instructor.*
-
-**Courses:** CGM 328 and CIS 333 | **Author:** [Your Name] | **Date:** June 23, 2026
-**Stack:** Java + LibGDX (game) and PHP (web) | **Repository:** github.com/[github-username]/overclock
+**Courses:** CGM 328 and CIS 333 | **Author:** Phillip Francine | **Date:** June 23, 2026
+**Stack:** Java + LibGDX (game) and PHP (web) | **Repository:** https://github.com/pafrancine/OVERCLOCK.git
 
 ---
 
@@ -67,12 +65,12 @@ The project will use AI tools in at least four of the brief's areas across both 
 
 | Role | Responsibilities | Owner |
 |---|---|---|
-| Gameplay / Systems | Player controller, combat, wave spawner, upgrade system | [Your Name] |
-| AI Programming | Steering behaviors, enemy archetypes, difficulty scaling | [Your Name] |
-| Web / Backend (PHP) | Operator Network leaderboard, form validation, JSON persistence, HTTP endpoint | [Your Name] |
-| Art / UX | Sprites, UI screens, particles, visual identity (game and web) | [Your Name] |
-| Audio | SFX sourcing and integration | [Your Name] |
-| Production | Repo hygiene, issue tracker, AI log, reports, build and release | [Your Name] |
+| Gameplay / Systems | Player controller, combat, wave spawner, upgrade system | Phillip Francine |
+| AI Programming | Steering behaviors, enemy archetypes, difficulty scaling | Phillip Francine |
+| Web / Backend (PHP) | Operator Network leaderboard, form validation, JSON persistence, HTTP endpoint | Phillip Francine |
+| Art / UX | Sprites, UI screens, particles, visual identity (game and web) | Phillip Francine |
+| Audio | SFX sourcing and integration | Phillip Francine |
+| Production | Repo hygiene, issue tracker, AI log, reports, build and release | Phillip Francine |
 
 ## 6. Initial Timeline and Milestones
 
@@ -100,6 +98,6 @@ Aligned to the syllabus checkpoints, with a front-loaded core-build sprint so th
 
 | Date | Tool | Purpose | Prompt Summary | Used? | Changed / Validated | Link |
 |---|---|---|---|---|---|---|
-| 2026-06-23 | Claude (Claude Code) | Ideation | Recommend a 1-week-scoped LibGDX game that satisfies the rubric's course-tech and in-game-AI requirements | Partial | Compared 5 concepts; chose Arena Survivor for fit and scope; confirmed steering = AI and particles = course-tech against the rubric | [commit] |
+| 2026-06-23 | Claude (Claude Code) | Ideation | Recommend a LibGDX game that satisfies the rubric's course-tech and in-game-AI requirements | Partial | Compared 5 concepts; chose Arena Survivor for fit and scope; confirmed steering = AI and particles = course-tech against the rubric | [commit] |
 | 2026-06-23 | Claude (Claude Code) | Planning | Draft the project proposal: concept, scope justification, roles, milestone timeline, repo structure, AI log | Partial | Reviewed and edited; aligned timeline to syllabus weeks; added risk list; filled in personal and team details | [commit] |
 | 2026-06-23 | Claude (Claude Code) | Planning | Design how to satisfy the CIS 333 PHP final within OVERCLOCK without coupling the two course rubrics | Partial | Adopted the Operator Network leaderboard as the PHP app; mapped all seven PHP core requirements; defined scores.json as the shared seam | [commit] |

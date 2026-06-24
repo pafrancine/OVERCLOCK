@@ -60,6 +60,18 @@ game/
 - **Leveling + upgrades** (`systems/Upgrade.java`): every few kills the world freezes and offers 3 of 7 upgrades (fire rate, damage, pierce, move/projectile speed, max HP, repair).
 - **Particles** (`fx/Particles.java`): muzzle flashes, hit sparks, death bursts.
 
+## Leaderboard submission (HTTP)
+
+On the game-over screen you type a pilot name and the run is POSTed to the
+Operator Network (`net/LeaderboardClient.java`), which then shows your global
+rank and the in-game top 5. Submission is optional and never blocks restart; if
+the server is not running you get a friendly message instead of a crash.
+
+The server URL defaults to `http://localhost:8000` (`LeaderboardClient.baseUrl`).
+Start the web app first (`cd ../web && php -S localhost:8000`) for live scores.
+
 ## Status
 
-Game core complete and runnable. Next: audio (SFX), swapping the hand-rolled particles for LibGDX particle-editor effects (course-tech polish), then the HTTP score submission to the Operator Network.
+Game core complete and runnable, with HTTP leaderboard submission wired to the
+Operator Network. Next: audio (SFX) and swapping the hand-rolled particles for
+LibGDX particle-editor effects (course-tech polish), plus a balance pass.
