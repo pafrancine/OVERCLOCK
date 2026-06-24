@@ -1,0 +1,3 @@
+// OVERCLOCK desktop game (CGM 328)
+// Two subprojects: core (platform-agnostic game code) and lwjgl3 (desktop launcher).
+include 'core', 'lwjgl3'

@@ -1,0 +1,10 @@
+[
+    { "name": "NOVA", "score": 512.4, "wave": 14, "difficulty": "hard", "ts": 1750600000 },
+    { "name": "Rust_Kid", "score": 301.0, "wave": 9, "difficulty": "normal", "ts": 1750600100 },
+    { "name": "NOVA", "score": 388.7, "wave": 11, "difficulty": "normal", "ts": 1750600200 },
+    { "name": "byte-witch", "score": 645.2, "wave": 18, "difficulty": "meltdown", "ts": 1750600300 },
+    { "name": "PixelPilot", "score": 142.9, "wave": 5, "difficulty": "easy", "ts": 1750600400 },
+    { "name": "Rust_Kid", "score": 433.1, "wave": 12, "difficulty": "hard", "ts": 1750600500 },
+    { "name": "GhostInTheCore", "score": 209.6, "wave": 7, "difficulty": "normal", "ts": 1750600600 },
+    { "name": "byte-witch", "score": 720.0, "wave": 20, "difficulty": "meltdown", "ts": 1750600700 }
+]

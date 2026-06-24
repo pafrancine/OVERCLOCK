@@ -1,0 +1,99 @@
+/* OVERCLOCK Operator Network - dark neon theme, matched to the game palette. */
+:root {
+    --bg: #0a0d14;
+    --panel: #11161f;
+    --panel-2: #161d29;
+    --line: #243044;
+    --text: #c5cdda;
+    --dim: #8a93a6;
+    --neon: #34f2d9;   /* teal */
+    --hot: #ff4d8d;    /* pink */
+    --amber: #ffb347;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 50% -10%, #12202b 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+a { color: var(--neon); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Top bar */
+.topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+}
+.brand {
+    font-weight: 800; letter-spacing: 2px; font-size: 20px; color: var(--neon);
+    text-shadow: 0 0 12px rgba(52, 242, 217, 0.5);
+}
+.brand span { color: var(--dim); font-weight: 400; font-size: 12px; margin-left: 8px; letter-spacing: 1px; }
+.topbar nav a { margin-left: 20px; color: var(--dim); font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
+.topbar nav a.active, .topbar nav a:hover { color: var(--neon); }
+
+/* Layout */
+.wrap { max-width: 860px; margin: 32px auto; padding: 0 20px; }
+h1 { color: #fff; letter-spacing: 1px; }
+h2 { color: var(--neon); margin-top: 36px; font-size: 16px; text-transform: uppercase; letter-spacing: 2px; }
+
+/* Filters + forms */
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+input, select, button {
+    background: var(--panel-2); color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; font-size: 14px;
+}
+input:focus, select:focus { outline: none; border-color: var(--neon); box-shadow: 0 0 0 2px rgba(52,242,217,0.15); }
+button {
+    background: var(--neon); color: #04211d; border: none; font-weight: 700;
+    letter-spacing: 1px; cursor: pointer; text-transform: uppercase;
+}
+button:hover { box-shadow: 0 0 14px rgba(52, 242, 217, 0.5); }
+a.ghost, a.crumb { color: var(--dim); align-self: center; }
+
+.card { display: grid; gap: 14px; max-width: 420px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+.card label { display: grid; gap: 6px; font-size: 13px; color: var(--dim); letter-spacing: 1px; text-transform: uppercase; }
+
+/* Table */
+.board { width: 100%; border-collapse: collapse; margin-top: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.board th, .board td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+.board th { background: var(--panel-2); color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.board th a { color: var(--dim); }
+.board th a:hover { color: var(--neon); }
+.board tr:last-child td { border-bottom: none; }
+.board tr:hover td { background: rgba(52, 242, 217, 0.04); }
+.rank { color: var(--amber); font-weight: 700; width: 48px; }
+
+/* Difficulty tags */
+.tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 1px; border: 1px solid var(--line); }
+.tag-easy { color: #7ce0a3; border-color: #2c5a40; }
+.tag-normal { color: var(--neon); border-color: #1f5a55; }
+.tag-hard { color: var(--amber); border-color: #5c4524; }
+.tag-meltdown { color: var(--hot); border-color: #5c2440; }
+
+/* Notices */
+.notice { border-radius: 8px; padding: 14px 16px; margin-bottom: 18px; }
+.notice.ok { background: rgba(52, 242, 217, 0.08); border: 1px solid #1f5a55; }
+.notice.err { background: rgba(255, 77, 141, 0.08); border: 1px solid #5c2440; color: #ffc2d6; }
+.notice ul { margin: 8px 0 0; padding-left: 20px; }
+
+/* Stat cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 14px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; text-align: center; }
+.stat .num { display: block; font-size: 26px; font-weight: 800; color: var(--neon); text-shadow: 0 0 12px rgba(52,242,217,0.35); }
+.stat .cap { display: block; color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; }
+
+.statline { display: flex; gap: 24px; margin: 12px 0 20px; color: var(--dim); }
+.statline strong { color: var(--text); }
+.empty { color: var(--dim); }
+.crumb { font-size: 13px; }
+
+/* Footer */
+.foot { display: flex; justify-content: space-between; max-width: 860px; margin: 40px auto; padding: 18px 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12px; }
