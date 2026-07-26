@@ -61,5 +61,12 @@
         "wave": 3,
         "difficulty": "normal",
         "ts": 1782269305
+    },
+    {
+        "name": "phillip",
+        "score": 53.984623,
+        "wave": 3,
+        "difficulty": "normal",
+        "ts": 1785094525
     }
 ]

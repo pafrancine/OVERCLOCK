@@ -3,6 +3,7 @@ package com.overclock.game.screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.overclock.game.OverclockGame;
+import com.overclock.game.net.DevServer;
 
 /** Title + main menu. Routes to gameplay, instructions, and credits. */
 public class TitleScreen extends BaseScreen {
@@ -37,6 +38,9 @@ public class TitleScreen extends BaseScreen {
         drawCentered("[I]  instructions", 310f, DIM);
         drawCentered("[C]  credits", 260f, DIM);
         drawCentered("[ESC]  quit", 210f, DIM);
+        drawCentered(DevServer.statusLine(), 90f,
+                DevServer.status() == DevServer.Status.STARTED
+                        || DevServer.status() == DevServer.Status.ALREADY_RUNNING ? NEON : DIM);
         game.batch.end();
     }
 }

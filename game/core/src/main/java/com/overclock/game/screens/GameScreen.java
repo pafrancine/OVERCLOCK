@@ -58,9 +58,14 @@ public class GameScreen extends BaseScreen {
     // ---- update ------------------------------------------------------------
 
     private void update(float dt) {
-        // Read the mouse in world space (used for aim).
+        // Read the mouse in world space (used for aim). Clamped to the arena so
+        // that a cursor sitting in the viewport's letterbox bars, or dragged off
+        // the window, still yields a sensible aim direction instead of a wild
+        // one that snaps when the cursor comes back.
         mouseWorld.set(Gdx.input.getX(), Gdx.input.getY());
         viewport.unproject(mouseWorld);
+        mouseWorld.x = MathUtils.clamp(mouseWorld.x, 0f, ARENA_W);
+        mouseWorld.y = MathUtils.clamp(mouseWorld.y, 0f, ARENA_H);
 
         if (state == State.LEVEL_UP) {
             handleLevelUpInput();
@@ -114,7 +119,13 @@ public class GameScreen extends BaseScreen {
                 Enemy e = enemies.get(ei);
                 if (!e.alive) continue;
                 float rr = b.radius + e.radius;
-                if (b.pos.dst2(e.pos) <= rr * rr) {
+                // Box reject before the distance test: most enemies are nowhere
+                // near any given bullet, and this loop is bullets x enemies.
+                float dx = b.pos.x - e.pos.x;
+                if (dx > rr || dx < -rr) continue;
+                float dy = b.pos.y - e.pos.y;
+                if (dy > rr || dy < -rr) continue;
+                if (dx * dx + dy * dy <= rr * rr) {
                     e.hp -= b.damage;
                     particles.hit(b.pos.x, b.pos.y, e.color());
                     if (e.hp <= 0) {

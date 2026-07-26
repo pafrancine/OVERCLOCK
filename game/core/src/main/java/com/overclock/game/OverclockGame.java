@@ -32,7 +32,10 @@ public class OverclockGame extends Game {
     @Override
     public void create() {
         batch = new SpriteBatch();
-        shapes = new ShapeRenderer();
+        // Room for a full spawn cap of enemies plus bullets and particles in one
+        // batch. The default (5000 vertices) overflows in late waves and forces
+        // extra mid-frame flushes.
+        shapes = new ShapeRenderer(20000);
         font = new BitmapFont();
         font.getData().setScale(1.5f);
         setScreen(new TitleScreen(this));
@@ -46,6 +49,8 @@ public class OverclockGame extends Game {
         batch.dispose();
         shapes.dispose();
         font.dispose();
+        // Shut down the dev-build PHP server if we were the ones who started it.
+        com.overclock.game.net.DevServer.stop();
     }
 
     /**

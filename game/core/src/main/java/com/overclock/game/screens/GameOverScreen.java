@@ -11,12 +11,18 @@ import com.overclock.game.net.LeaderboardClient;
  * name, and submits the run to the Operator Network over HTTP. On success it
  * shows the returned global rank and fetches the top 10 for an in-game board.
  *
- * Submission is optional and never blocks the restart path: R / T always work,
- * and a missing server just shows a friendly message.
+ * Submission is optional and never blocks the restart path: ESC leaves the name
+ * field, after which R / T restart or return to the title, and a missing server
+ * just shows a friendly message.
  */
 public class GameOverScreen extends BaseScreen {
 
-    private enum State { NAMING, SUBMITTING, SUBMITTED, FAILED }
+    private enum State { NAMING, SUBMITTING, SUBMITTED, FAILED, SKIPPED }
+
+    /** True while the name field owns the keyboard, so R/T are letters, not nav. */
+    private boolean isTyping() {
+        return state == State.NAMING || state == State.FAILED;
+    }
 
     private static final int NAME_MAX = 16;
 
@@ -112,6 +118,18 @@ public class GameOverScreen extends BaseScreen {
     }
 
     private void handleNav() {
+        // While the pilot is typing a name, R and T are letters. Polling them as
+        // nav keys here would make any name containing "r" or "t" (Rust_Kid,
+        // NOVA-7, most real names) restart the run mid-word. ESC leaves the
+        // field, and after that the shortcuts behave normally.
+        if (isTyping()) {
+            if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+                state = State.SKIPPED;
+                message = "";
+            }
+            return;
+        }
+
         if (Gdx.input.isKeyJustPressed(Input.Keys.R)) {
             game.setScreen(new GameScreen(game));
             dispose();
@@ -119,7 +137,7 @@ public class GameOverScreen extends BaseScreen {
             game.setScreen(new TitleScreen(game));
             dispose();
         } else if (Gdx.input.isKeyJustPressed(Input.Keys.L)
-                && (state == State.SUBMITTED || state == State.FAILED)) {
+                && (state == State.SUBMITTED || state == State.SKIPPED)) {
             Gdx.net.openURI(LeaderboardClient.baseUrl + "/index.php");
         }
     }
@@ -150,8 +168,12 @@ public class GameOverScreen extends BaseScreen {
             case FAILED:
                 String shown = name.toString() + (cursorOn ? "_" : " ");
                 drawCentered("pilot:  " + shown, 510f, NEON);
-                drawCentered("type a name (A-Z 0-9 _ -), ENTER to submit", 470f, DIM);
+                drawCentered("type a name (A-Z 0-9 _ -), ENTER to submit, ESC to skip", 470f, DIM);
                 if (!message.isEmpty()) drawCentered(message, 435f, HOT);
+                break;
+            case SKIPPED:
+                drawCentered("run not submitted", 510f, DIM);
+                drawCentered("[L]  open leaderboard in browser", 470f, DIM);
                 break;
             case SUBMITTING:
                 drawCentered(message, 500f, DIM);
@@ -164,7 +186,8 @@ public class GameOverScreen extends BaseScreen {
                 break;
         }
 
-        drawCentered("[R]  run again        [T]  title", 120f, DIM);
+        drawCentered(isTyping() ? "[ESC]  skip submitting" : "[R]  run again        [T]  title",
+                120f, DIM);
         game.batch.end();
     }
 

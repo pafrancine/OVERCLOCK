@@ -41,17 +41,27 @@ public final class Steering {
     public static Vector2 separation(Enemy me, Array<Enemy> others, float radius, Vector2 out) {
         out.setZero();
         float r2 = radius * radius;
+        float mx = me.pos.x, my = me.pos.y;
         for (int i = 0; i < others.size; i++) {
             Enemy o = others.get(i);
             if (o == me) continue;
-            float dx = me.pos.x - o.pos.x;
-            float dy = me.pos.y - o.pos.y;
+
+            // Cheap box reject first. Separation only reaches ~30 units, so at a
+            // full spawn cap the vast majority of pairs are nowhere near each
+            // other and are not worth a multiply, let alone a square root.
+            float dx = mx - o.pos.x;
+            if (dx > radius || dx < -radius) continue;
+            float dy = my - o.pos.y;
+            if (dy > radius || dy < -radius) continue;
+
             float d2 = dx * dx + dy * dy;
             if (d2 > 0.0001f && d2 < r2) {
                 // 1/distance falloff: nearer neighbors contribute a longer push.
-                float inv = 1f / (float) Math.sqrt(d2);
-                out.x += (dx * inv) * (1f - (float) Math.sqrt(d2) / radius);
-                out.y += (dy * inv) * (1f - (float) Math.sqrt(d2) / radius);
+                // (dx/d) * (1 - d/radius), folded so we take one square root.
+                float d = (float) Math.sqrt(d2);
+                float w = (1f - d / radius) / d;
+                out.x += dx * w;
+                out.y += dy * w;
             }
         }
         if (out.len2() > 0.0001f) out.nor();
