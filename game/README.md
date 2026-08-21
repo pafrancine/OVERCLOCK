@@ -19,8 +19,8 @@ Requires a JDK 17 or newer. The Gradle wrapper downloads everything else on firs
 
 ```
 ./gradlew lwjgl3:jar
-# output: lwjgl3/build/libs/OVERCLOCK-1.0.0.jar
-java -jar lwjgl3/build/libs/OVERCLOCK-1.0.0.jar
+# output: lwjgl3/build/libs/OVERCLOCK-1.1.0.jar
+java -jar lwjgl3/build/libs/OVERCLOCK-1.1.0.jar
 ```
 
 ## Controls
@@ -39,17 +39,23 @@ game/
 ├── core/    platform-agnostic game code
 │   └── src/main/java/com/overclock/game/
 │       ├── OverclockGame.java        Game subclass, shared resources, RunResult
-│       └── screens/                  Title, Instructions, Game, GameOver, Credits
+│       ├── screens/                  Title, Instructions, Game, GameOver, Credits
+│       ├── entities/                 Player, Enemy, Bullet
+│       ├── systems/                  Steering, WaveManager, Upgrade
+│       ├── fx/                       Particles
+│       ├── audio/                    Sfx (loads and plays the WAVs)
+│       └── net/                      LeaderboardClient, DevServer
 ├── lwjgl3/  desktop launcher (Lwjgl3Launcher.java)
-└── assets/  sprites, particle effects, SFX (working dir at runtime)
+├── assets/  sfx/ WAVs (working dir at runtime, packed into the jar)
+└── tools/   make_sfx.py, regenerates every sound in assets/sfx/
 ```
 
-## Rubric mapping (planned)
+## Rubric mapping
 
-- **Complete game loop:** title + instructions, gameplay with a clear objective, game over / victory, restart path. Screen flow is wired now; gameplay lands in the game-core phase.
-- **Course-tech feature:** particle systems (hit sparks, death bursts, muzzle flashes) via the LibGDX particle editor.
+- **Complete game loop:** title + instructions, gameplay with a clear objective (endless survival with a difficulty ramp), game over screen, restart path.
+- **Course-tech feature:** particle systems (hit sparks, death bursts, muzzle flashes), hand-rolled in `fx/Particles.java`.
 - **In-game AI:** hand-rolled steering (seek + separation, flee on one enemy type) plus wave scaling as dynamic difficulty. Explainable, no black box.
-- **Audio + credits + smooth performance:** SFX, a credits screen (present), 60 FPS 2D rendering.
+- **Audio + credits + smooth performance:** six SFX (fire, hit, kill, hurt, level up, game over) via `audio/Sfx.java`, a credits screen, 60 FPS 2D rendering.
 
 ## Gameplay systems (implemented)
 
@@ -59,6 +65,7 @@ game/
 - **Combat**: pooled bullets with pierce, circle-overlap collisions, contact damage.
 - **Leveling + upgrades** (`systems/Upgrade.java`): every few kills the world freezes and offers 3 of 7 upgrades (fire rate, damage, pierce, move/projectile speed, max HP, repair).
 - **Particles** (`fx/Particles.java`): muzzle flashes, hit sparks, death bursts.
+- **Audio** (`audio/Sfx.java`): SFX for firing, hits, kills, player damage, level ups, and game over. Missing files degrade to silence, never a crash.
 
 ## Leaderboard submission (HTTP)
 
@@ -78,8 +85,26 @@ Use `127.0.0.1`, not `localhost`: on Windows, `php -S localhost:8000` often
 binds IPv6 (`::1`) only, while the game's HTTP client uses IPv4, which then
 fails to connect. The browser still works either way at http://127.0.0.1:8000 .
 
+## Asset attribution
+
+All sound effects are synthesized by `tools/make_sfx.py` (Python standard
+library only) into `assets/sfx/`. No third-party audio or art is used; all
+other visuals are drawn in code with ShapeRenderer.
+
+## AI use log
+
+Assistant usage for this project is logged in [`../docs/ai-log.md`](../docs/ai-log.md),
+per the course's academic-integrity rules.
+
+## Known issues
+
+- Difficulty is fixed at "normal"; the difficulty field exists for the
+  leaderboard contract but there is no in-game selector.
+- The leaderboard requires a local PHP server; without one, submission shows a
+  friendly offline message (by design, but scores are then not recorded).
+
 ## Status
 
-Game core complete and runnable, with HTTP leaderboard submission wired to the
-Operator Network. Next: audio (SFX) and swapping the hand-rolled particles for
-LibGDX particle-editor effects (course-tech polish), plus a balance pass.
+Game core complete and runnable: combat, steering AI, waves, upgrades,
+particles, SFX, and HTTP leaderboard submission to the Operator Network.
+Remaining polish: a balance pass.

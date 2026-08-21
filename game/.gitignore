@@ -1,0 +1,21 @@
+# Gradle / build outputs
+.gradle/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+out/
+bin/
+
+# Java
+*.class
+*.log
+hs_err_pid*
+
+# IDE / machine-specific
+.idea/
+*.iml
+local.properties
+
+# OS noise
+.DS_Store
+Thumbs.db

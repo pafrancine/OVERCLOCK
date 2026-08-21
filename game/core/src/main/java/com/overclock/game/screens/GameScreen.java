@@ -10,6 +10,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Pool;
 import com.overclock.game.OverclockGame;
+import com.overclock.game.audio.Sfx;
 import com.overclock.game.entities.Bullet;
 import com.overclock.game.entities.Enemy;
 import com.overclock.game.entities.Player;
@@ -90,6 +91,7 @@ public class GameScreen extends BaseScreen {
             particles.muzzle(player.pos.x + player.aim.x * player.radius,
                              player.pos.y + player.aim.y * player.radius,
                              player.aim.x, player.aim.y);
+            Sfx.shoot();
         }
 
         waves.update(dt, enemies);
@@ -128,6 +130,7 @@ public class GameScreen extends BaseScreen {
                 if (dx * dx + dy * dy <= rr * rr) {
                     e.hp -= b.damage;
                     particles.hit(b.pos.x, b.pos.y, e.color());
+                    Sfx.hit();
                     if (e.hp <= 0) {
                         killEnemy(e);
                     }
@@ -147,8 +150,8 @@ public class GameScreen extends BaseScreen {
             Enemy e = enemies.get(i);
             if (!e.alive) continue;
             float rr = e.radius + player.radius;
-            if (e.pos.dst2(player.pos) <= rr * rr) {
-                player.damage(e.contactDamage);
+            if (e.pos.dst2(player.pos) <= rr * rr && player.damage(e.contactDamage)) {
+                Sfx.hurt();
             }
         }
     }
@@ -156,6 +159,7 @@ public class GameScreen extends BaseScreen {
     private void killEnemy(Enemy e) {
         e.alive = false;
         particles.burst(e.pos.x, e.pos.y, e.color());
+        Sfx.explode();
         kills++;
         killsTowardLevel++;
         if (killsTowardLevel >= killsNeeded()) {
@@ -182,6 +186,7 @@ public class GameScreen extends BaseScreen {
         killsTowardLevel = 0;
         offered = Upgrade.roll(3);
         state = State.LEVEL_UP;
+        Sfx.levelUp();
     }
 
     private void handleLevelUpInput() {
@@ -200,8 +205,8 @@ public class GameScreen extends BaseScreen {
         r.timeSurvived = waves.elapsed;
         r.wave = waves.wave();
         r.kills = kills;
-        r.victory = false; // endless: the run ends when the drone goes offline
         r.difficulty = "normal";
+        Sfx.gameOver();
         game.setScreen(new GameOverScreen(game));
         dispose();
     }

@@ -28,7 +28,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $result = validate_run($_POST);
     if ($result['ok']) {
         $run = $result['run'];
-        // Stamp server-side. (No Date in code under test elsewhere, but PHP is fine.)
         $run['ts'] = time();
 
         $scores = load_scores();

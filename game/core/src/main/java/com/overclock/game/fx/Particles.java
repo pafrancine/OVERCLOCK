@@ -96,8 +96,4 @@ public class Particles {
             sr.rect(p.pos.x - s * 0.5f, p.pos.y - s * 0.5f, s, s);
         }
     }
-
-    public int count() {
-        return active.size;
-    }
 }

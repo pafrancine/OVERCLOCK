@@ -45,7 +45,16 @@ OVERCLOCK/
 
 ## Build workflow
 
-Each feature or phase is built on its own branch and merged into `main` with a no-fast-forward merge, so history shows each phase as a distinct unit. Phase branches: `chore/scaffold`, `feat/game-core`, `feat/php-app`, `feat/http-integration`.
+Each feature or phase is built on its own branch and merged into `main` with a no-fast-forward merge, so history shows each phase as a distinct unit. Commit summaries are plain English sentences.
+
+## Splitting into two repos
+
+Each course folder is self-contained and carries its own README and `.gitignore`:
+
+- **`web/`** runs entirely on its own (see its README). Copy the folder into the PHP project repo as-is; nothing in it references the game or any file outside `web/`.
+- **`game/`** builds and runs on its own via the Gradle wrapper. If split out, copy `docs/` along with it so the AI log and proposal travel with the game deliverable.
+
+The only runtime link between the two is the HTTP contract (`submit.php` / `index.php?format=json`), and the game degrades gracefully when no server is running.
 
 ## AI use
 
