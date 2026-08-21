@@ -13,13 +13,6 @@ public class InstructionsScreen extends BaseScreen {
 
     @Override
     public void render(float delta) {
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)
-                || Gdx.input.isKeyJustPressed(Input.Keys.BACKSPACE)) {
-            game.setScreen(new TitleScreen(game));
-            dispose();
-            return;
-        }
-
         beginFrame();
         game.batch.begin();
         drawCentered("INSTRUCTIONS", 600f, NEON);
@@ -31,7 +24,13 @@ public class InstructionsScreen extends BaseScreen {
         drawAt("Danger:     bots deal contact damage; they do not shoot", x, 330f, HOT);
         drawAt("Goal:       last as long as you can; difficulty ramps over time", x, 290f, DIM);
         drawAt("Modes:      easy / normal / hard / meltdown, picked on the title screen", x, 250f, DIM);
-        drawCentered("[ESC]  back", 180f, HOT);
+        boolean back = drawButton("[ESC]  back", 180f, HOT);
         game.batch.end();
+
+        if (back || Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)
+                || Gdx.input.isKeyJustPressed(Input.Keys.BACKSPACE)) {
+            game.setScreen(new TitleScreen(game));
+            dispose();
+        }
     }
 }

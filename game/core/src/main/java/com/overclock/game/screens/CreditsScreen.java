@@ -13,13 +13,6 @@ public class CreditsScreen extends BaseScreen {
 
     @Override
     public void render(float delta) {
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)
-                || Gdx.input.isKeyJustPressed(Input.Keys.BACKSPACE)) {
-            game.setScreen(new TitleScreen(game));
-            dispose();
-            return;
-        }
-
         beginFrame();
         game.batch.begin();
         drawCentered("CREDITS", 580f, NEON);
@@ -29,7 +22,13 @@ public class CreditsScreen extends BaseScreen {
         drawCentered("engine:  libGDX", 350f, DIM);
         drawCentered("SFX:  synthesized for this project (game/tools/make_sfx.py)", 310f, DIM);
         drawCentered("AI tools:  Claude Code, logged in docs/ai-log.md", 270f, DIM);
-        drawCentered("[ESC]  back", 200f, HOT);
+        boolean back = drawButton("[ESC]  back", 200f, HOT);
         game.batch.end();
+
+        if (back || Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)
+                || Gdx.input.isKeyJustPressed(Input.Keys.BACKSPACE)) {
+            game.setScreen(new TitleScreen(game));
+            dispose();
+        }
     }
 }

@@ -19,8 +19,8 @@ Requires a JDK 17 or newer. The Gradle wrapper downloads everything else on firs
 
 ```
 ./gradlew lwjgl3:jar
-# output: lwjgl3/build/libs/OVERCLOCK-1.2.0.jar
-java -jar lwjgl3/build/libs/OVERCLOCK-1.2.0.jar
+# output: lwjgl3/build/libs/OVERCLOCK-1.2.1.jar
+java -jar lwjgl3/build/libs/OVERCLOCK-1.2.1.jar
 ```
 
 ## Controls
@@ -31,6 +31,10 @@ java -jar lwjgl3/build/libs/OVERCLOCK-1.2.0.jar
 | Gameplay | `WASD` move, mouse to aim (auto-fire). `ESC` abort to title |
 | Level up | `1` / `2` / `3` to pick an upgrade |
 | Game over | `R` run again, `T` title |
+
+All menu options can also be clicked with the mouse (they highlight on hover).
+On the game-over screen, typing stays disabled until every key from the run is
+released, so a held movement key cannot spill into the name field.
 
 ## Project structure
 

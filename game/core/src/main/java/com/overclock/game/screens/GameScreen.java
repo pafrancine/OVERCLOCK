@@ -307,14 +307,22 @@ public class GameScreen extends BaseScreen {
 
         game.batch.begin();
         drawCentered("LEVEL UP", 560f, NEON);
-        drawCentered("choose an upgrade", 515f, DIM);
+        drawCentered("choose an upgrade (click or press 1-3)", 515f, DIM);
         float y = 430f;
+        int clicked = -1;
         for (int i = 0; i < offered.size; i++) {
             Upgrade u = offered.get(i);
-            drawCentered("[" + (i + 1) + "]  " + u.title + "  -  " + u.desc, y, HOT);
+            if (drawButton("[" + (i + 1) + "]  " + u.title + "  -  " + u.desc, y, HOT)) {
+                clicked = i;
+            }
             y -= 60f;
         }
         game.batch.end();
+
+        if (clicked >= 0) {
+            offered.get(clicked).apply(player);
+            state = State.PLAYING;
+        }
     }
 
     @Override
