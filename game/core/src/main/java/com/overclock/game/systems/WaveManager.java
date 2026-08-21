@@ -21,9 +21,9 @@ public class WaveManager {
 
     public static final float WAVE_SECONDS = 20f;
     private static final int MAX_ENEMIES = 220;       // hard cap keeps frame time flat
-    private static final float MIN_INTERVAL = 0.22f;
 
     private final float arenaW, arenaH;
+    private final Difficulty difficulty;
     private final Pool<Enemy> pool = new Pool<Enemy>() {
         protected Enemy newObject() { return new Enemy(); }
     };
@@ -31,28 +31,30 @@ public class WaveManager {
     private float spawnTimer = 0f;
     public float elapsed = 0f;
 
-    public WaveManager(float arenaW, float arenaH) {
+    public WaveManager(float arenaW, float arenaH, Difficulty difficulty) {
         this.arenaW = arenaW;
         this.arenaH = arenaH;
+        this.difficulty = difficulty;
     }
 
     public int wave() {
         return 1 + (int) (elapsed / WAVE_SECONDS);
     }
 
-    /** Enemy hp/speed multiplier. Starts at 1.0 and climbs ~ +1 every 45s. */
+    /** Enemy hp/speed multiplier. Starts at 1.0 and climbs on the difficulty's ramp. */
     public float statScale() {
-        return 1f + elapsed / 45f;
+        return 1f + elapsed / difficulty.rampSeconds;
     }
 
-    /** Seconds between spawns right now: starts ~1.0s, floors at MIN_INTERVAL. */
+    /** Seconds between spawns right now, shrinking toward the difficulty's floor. */
     private float spawnInterval() {
-        return Math.max(MIN_INTERVAL, 1.0f - elapsed * 0.010f);
+        return Math.max(difficulty.minInterval,
+                difficulty.startInterval - elapsed * difficulty.shrinkPerSecond);
     }
 
     /** How many enemies to release per spawn tick, growing slowly over time. */
     private int spawnBatch() {
-        return 1 + (int) (elapsed / 60f);
+        return 1 + (int) (elapsed / difficulty.batchSeconds);
     }
 
     public void update(float dt, Array<Enemy> enemies) {
@@ -71,6 +73,7 @@ public class WaveManager {
         Enemy e = pool.obtain();
         float[] p = edgePoint();
         e.spawn(rollType(), p[0], p[1], statScale());
+        e.contactDamage *= difficulty.damageScale;
         enemies.add(e);
     }
 

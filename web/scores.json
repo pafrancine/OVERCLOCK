@@ -68,5 +68,12 @@
         "wave": 3,
         "difficulty": "normal",
         "ts": 1785094525
+    },
+    {
+        "name": "Phillip",
+        "score": 51.970432,
+        "wave": 3,
+        "difficulty": "normal",
+        "ts": 1787324055
     }
 ]
