@@ -6,7 +6,7 @@ java.sourceCompatibility = 17
 java.targetCompatibility = 17
 
 sourceSets.main.resources.srcDirs += [ rootProject.file('assets').path ]
-mainClassName = 'com.overclock.game.lwjgl3.Lwjgl3Launcher'
+application.mainClass = 'com.overclock.game.lwjgl3.Lwjgl3Launcher'
 eclipse.project.name = appName + '-lwjgl3'
 
 dependencies {
@@ -29,7 +29,7 @@ run {
 jar {
     archiveBaseName.set(appName)
     manifest {
-        attributes 'Main-Class': mainClassName
+        attributes 'Main-Class': application.mainClass.get()
     }
     dependsOn configurations.runtimeClasspath
     from {

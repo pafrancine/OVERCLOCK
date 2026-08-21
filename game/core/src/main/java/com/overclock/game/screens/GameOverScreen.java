@@ -159,7 +159,7 @@ public class GameOverScreen extends BaseScreen {
         beginFrame();
         game.batch.begin();
 
-        drawCentered(r.victory ? "STATION STABILIZED" : "DRONE OFFLINE", 640f, r.victory ? NEON : HOT);
+        drawCentered("DRONE OFFLINE", 640f, HOT);
         drawCentered("survived  " + fmtTime(r.timeSurvived) + "    wave " + r.wave + "    kills " + r.kills, 590f, DIM);
 
         // Name / submission block.

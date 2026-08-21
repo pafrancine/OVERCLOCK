@@ -4,6 +4,7 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.overclock.game.audio.Sfx;
 import com.overclock.game.screens.TitleScreen;
 
 /**
@@ -38,6 +39,7 @@ public class OverclockGame extends Game {
         shapes = new ShapeRenderer(20000);
         font = new BitmapFont();
         font.getData().setScale(1.5f);
+        Sfx.load();
         setScreen(new TitleScreen(this));
     }
 
@@ -49,6 +51,7 @@ public class OverclockGame extends Game {
         batch.dispose();
         shapes.dispose();
         font.dispose();
+        Sfx.dispose();
         // Shut down the dev-build PHP server if we were the ones who started it.
         com.overclock.game.net.DevServer.stop();
     }
@@ -62,6 +65,5 @@ public class OverclockGame extends Game {
         public int wave = 0;
         public int kills = 0;
         public String difficulty = "normal";
-        public boolean victory = false;
     }
 }
