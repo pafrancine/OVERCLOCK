@@ -48,7 +48,9 @@ Beyond the core requirements, the app implements:
 
 ## Demonstration (screenshots)
 
-All pages and states are captured in [`screenshots/`](screenshots/):
+All pages and states are captured in [`screenshots/`](screenshots/), and
+[`Demonstration.docx`](Demonstration.docx) presents the same captures with a
+written walkthrough of each screen and the course concepts it demonstrates.
 
 | File | Shows |
 |---|---|
@@ -84,7 +86,8 @@ web/
 ├── stats.php     aggregates
 ├── scores.json   seeded sample data
 ├── style.css     dark neon theme
-└── screenshots/  demonstration captures of every page and state
+├── screenshots/  demonstration captures of every page and state
+└── Demonstration.docx   the captures with written walkthroughs (submission artifact)
 ```
 
 ## Standalone / portability
