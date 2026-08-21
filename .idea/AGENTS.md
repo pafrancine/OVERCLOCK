@@ -1,8 +1,8 @@
 # Claude Interaction Logging Rule
 
-You are required to strictly follow this audit rule for **every single interaction, code block generation, or refactoring task** you perform.
+You are required to strictly follow this audit rule for **every interaction that actually modifies project files**. Do not log read-only work (questions, reviews, checks that changed nothing).
 
-At the very end of your response, after your main output is complete, you must generate and append the output directly to `Docs/ai-log.md`.
+At the very end of your response, after your main output is complete, you must generate and append the output directly to `docs/ai-log.md`.
 
 ---
 
@@ -17,7 +17,7 @@ The log entry must match this exact pipe-delimited Markdown table schema. Use pl
 - **Date**: retrieve current client date (not from memory) and format as YYYY-MM-DD.
 - **Tool**: Always set this to `Claude Code (Android Studio)`.
 - **Purpose**: A brief 2-4 word category (e.g., "UI Refactor", "Bug Fix", "Unit Test").
-- **Prompt Summary**: A single sentence summarizing what the user asked you to do.
+- **Prompt Summary**: A single sentence describing only the changes actually made, not the full breadth of the request (e.g., if asked to check the whole project and only one file changed, summarize that one change).
 - **Output Used?**: Fill in Yes/No/Partial based on final implementation.
 - **What You Changed/Validated**: A brief summary of the exact changes you introduced, classes touched, or logic verified.
 - **Link**: Leave a placeholder `[Insert PR/Commit Link]` for the user to append later.
@@ -26,6 +26,10 @@ The log entry must match this exact pipe-delimited Markdown table schema. Use pl
 
 ## Features/Phases
 - Make sure a new branch is created and utilized for all new features or phases.
+
+## Commit Messages
+- Commit summaries are short plain-English sentences in imperative form (e.g., "Add sound effects to the game").
+- Never use conventional-commit prefixes (feat:, fix:, chore:) or any numbering scheme.
 ## Example Output to Append
 
 ```markdown

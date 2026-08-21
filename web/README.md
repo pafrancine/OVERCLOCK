@@ -62,6 +62,9 @@ web/
 └── style.css     dark neon theme
 ```
 
-## Asset / SFX attribution
+## Standalone / portability
 
-Sound effects sourced from freesound.org (or equivalent), licensed and attributed here as they are added.
+This folder is fully self-contained: every include uses `__DIR__`-relative
+paths, the only state is `scores.json` in this same folder, and nothing here
+references the game or any file outside `web/`. Copying the `web/` folder into
+its own repository (or any PHP-capable host) is all that is needed to run it.
