@@ -36,6 +36,30 @@ Requires PHP 7.4 or newer (8.x recommended). No extensions beyond the defaults.
 
 Also demonstrated: **regex** (name validation, `^[A-Za-z0-9 _-]{1,16}$`), **string handling** (`format_time`, case-insensitive matching with `strcasecmp`/`stripos`), and **autoglobals** (`$_GET`, `$_POST`, `$_SERVER`).
 
+## Optional / extra-credit features
+
+Beyond the core requirements, the app implements:
+
+- **Sorting**: leaderboard columns (pilot, survived, wave) are clickable and toggle ascending/descending.
+- **Filtering and search**: filter runs by difficulty and search pilots by partial name, combinable with sorting.
+- **Multiple views of the data**: a per-pilot history page (`player.php`) and an aggregates page (`stats.php`) on top of the main board.
+- **A second input path**: the OVERCLOCK game POSTs finished runs into the same validated `submit.php` endpoint, which answers in JSON (`?format=json` or an `Accept: application/json` header) with the submitted run's global rank. The site is fully usable without the game.
+- **Error-state polish**: invalid submissions return per-field messages and repopulate the form; unknown pilots and empty filter results get friendly empty states.
+
+## Demonstration (screenshots)
+
+All pages and states are captured in [`screenshots/`](screenshots/):
+
+| File | Shows |
+|---|---|
+| `01-leaderboard.png` | Global leaderboard, default sort, difficulty tags |
+| `02-leaderboard-filtered.png` | Search "nova" + difficulty filter + wave sort combined |
+| `03-submit-form.png` | The submit-a-run form |
+| `04-submit-success.png` | Successful submission: confirmation notice + global rank |
+| `05-submit-errors.png` | Validation failure: per-field errors, form repopulated |
+| `06-player.png` | Per-pilot history with best-run summary line |
+| `07-stats.png` | Aggregates + per-difficulty breakdown |
+
 ## Validation rules
 
 - `name`: regex `^[A-Za-z0-9 _-]{1,16}$`
@@ -59,7 +83,8 @@ web/
 ├── player.php    pilot history
 ├── stats.php     aggregates
 ├── scores.json   seeded sample data
-└── style.css     dark neon theme
+├── style.css     dark neon theme
+└── screenshots/  demonstration captures of every page and state
 ```
 
 ## Standalone / portability
