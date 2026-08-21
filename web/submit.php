@@ -1,17 +1,5 @@
 <?php
-/**
- * submit.php - add a run.
- *
- * Two input paths into ONE validated endpoint:
- *   1. The manual HTML form (GET shows it, POST processes it) - graded standalone.
- *   2. The game's HTTP POST from the game-over screen.
- *
- * Server-side validation runs the same way for both. On a POST asking for JSON
- * (format=json or an Accept: application/json header), it replies
- * {status, rank}; otherwise it re-renders the form with success or errors.
- *
- * Demonstrates: $_POST/$_SERVER autoglobals, if/else, validation, file write.
- */
+
 require __DIR__ . '/lib.php';
 
 $errors = [];
