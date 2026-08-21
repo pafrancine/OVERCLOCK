@@ -1,6 +1,6 @@
 # Claude Interaction Logging Rule
 
-You are required to strictly follow this audit rule for **every interaction that actually modifies project files**. Do not log read-only work (questions, reviews, checks that changed nothing).
+You are required to strictly follow this audit rule for **every interaction that actually modifies project files**. Do not log read-only work (questions, reviews, checks that changed nothing). Do not log edits to the PHP side (`web/`); the log covers only game-side (CGM 328) work. If an interaction touches both sides, log only the game-side changes.
 
 At the very end of your response, after your main output is complete, you must generate and append the output directly to `docs/ai-log.md`.
 
