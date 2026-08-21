@@ -23,6 +23,24 @@ Requires a JDK 17 or newer. The Gradle wrapper downloads everything else on firs
 java -jar lwjgl3/build/libs/OVERCLOCK-1.2.1.jar
 ```
 
+## Build a Windows exe (no Java needed to play)
+
+`jpackage` (bundled with JDK 16+) wraps the jar and a trimmed Java runtime
+into a native launcher:
+
+```
+./gradlew lwjgl3:jar
+mkdir -p build/jpackage-input && cp lwjgl3/build/libs/OVERCLOCK-*.jar build/jpackage-input/
+jpackage --type app-image --name OVERCLOCK --app-version 1.2.1 \
+         --input build/jpackage-input --main-jar OVERCLOCK-1.2.1.jar \
+         --dest build/jpackage-out --vendor "Phillip Francine"
+# result: build/jpackage-out/OVERCLOCK/OVERCLOCK.exe  (zip the folder to share)
+```
+
+The app-image is ~166 MB (~67 MB zipped) because it carries its own runtime,
+so it is distributed as a GitHub Release asset rather than committed to the
+repo. The tracked release artifact stays the much smaller jar in `/dist`.
+
 ## Controls
 
 | Screen | Keys |
