@@ -39,6 +39,13 @@ public class GameOverScreen extends BaseScreen {
     private boolean cursorOn = true;
     private float cursorTimer = 0f;
 
+    /**
+     * Keyboard input is ignored until every key has been released once. The
+     * player usually arrives here still holding WASD from the run, and those
+     * held keys would otherwise spam letters straight into the name field.
+     */
+    private boolean armed = false;
+
     public GameOverScreen(OverclockGame game) {
         super(game);
         name.append(game.pilotName); // pre-fill with the remembered name
@@ -50,6 +57,7 @@ public class GameOverScreen extends BaseScreen {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean keyTyped(char c) {
+                if (!armed) return false;
                 if (state != State.NAMING && state != State.FAILED) return false;
                 if (c == '\b') { // backspace
                     if (name.length() > 0) name.deleteCharAt(name.length() - 1);
@@ -118,6 +126,8 @@ public class GameOverScreen extends BaseScreen {
     }
 
     private void handleNav() {
+        if (!armed) return;
+
         // While the pilot is typing a name, R and T are letters. Polling them as
         // nav keys here would make any name containing "r" or "t" (Rust_Kid,
         // NOVA-7, most real names) restart the run mid-word. ESC leaves the
@@ -149,6 +159,9 @@ public class GameOverScreen extends BaseScreen {
 
     @Override
     public void render(float delta) {
+        if (!armed && !Gdx.input.isKeyPressed(Input.Keys.ANY_KEY)) {
+            armed = true;
+        }
         handleNav();
         if (game.getScreen() != this) return;
 
@@ -163,18 +176,22 @@ public class GameOverScreen extends BaseScreen {
         drawCentered("survived  " + fmtTime(r.timeSurvived) + "    wave " + r.wave
                 + "    kills " + r.kills + "    " + r.difficulty, 590f, DIM);
 
-        // Name / submission block.
+        // Name / submission block. Click results are collected and acted on
+        // after batch.end(), since a screen switch mid-batch is unsafe.
+        boolean clickSubmit = false, clickBoard = false, clickSkip = false;
+        boolean clickRestart = false, clickTitle = false;
         switch (state) {
             case NAMING:
             case FAILED:
                 String shown = name.toString() + (cursorOn ? "_" : " ");
                 drawCentered("pilot:  " + shown, 510f, NEON);
-                drawCentered("type a name (A-Z 0-9 _ -), ENTER to submit, ESC to skip", 470f, DIM);
-                if (!message.isEmpty()) drawCentered(message, 435f, HOT);
+                drawCentered("type a name (A-Z 0-9 _ -)", 470f, DIM);
+                clickSubmit = drawButton("[ENTER]  submit run", 430f, HOT);
+                if (!message.isEmpty()) drawCentered(message, 395f, HOT);
                 break;
             case SKIPPED:
                 drawCentered("run not submitted", 510f, DIM);
-                drawCentered("[L]  open leaderboard in browser", 470f, DIM);
+                clickBoard = drawButton("[L]  open leaderboard in browser", 470f, DIM);
                 break;
             case SUBMITTING:
                 drawCentered(message, 500f, DIM);
@@ -182,14 +199,33 @@ public class GameOverScreen extends BaseScreen {
             case SUBMITTED:
                 drawCentered("submitted as " + game.pilotName, 510f, NEON);
                 drawCentered("global rank  #" + rank, 470f, HOT);
-                drawCentered("[L]  open full leaderboard in browser", 435f, DIM);
+                clickBoard = drawButton("[L]  open full leaderboard in browser", 435f, DIM);
                 drawTopBoard();
                 break;
         }
 
-        drawCentered(isTyping() ? "[ESC]  skip submitting" : "[R]  run again        [T]  title",
-                120f, DIM);
+        if (isTyping()) {
+            clickSkip = drawButton("[ESC]  skip submitting", 120f, DIM);
+        } else {
+            clickRestart = drawButton("[R]  run again", 155f, DIM);
+            clickTitle = drawButton("[T]  title", 110f, DIM);
+        }
         game.batch.end();
+
+        if (clickSubmit) {
+            submit();
+        } else if (clickSkip) {
+            state = State.SKIPPED;
+            message = "";
+        } else if (clickBoard) {
+            Gdx.net.openURI(LeaderboardClient.baseUrl + "/index.php");
+        } else if (clickRestart) {
+            game.setScreen(new GameScreen(game));
+            dispose();
+        } else if (clickTitle) {
+            game.setScreen(new TitleScreen(game));
+            dispose();
+        }
     }
 
     private void drawTopBoard() {

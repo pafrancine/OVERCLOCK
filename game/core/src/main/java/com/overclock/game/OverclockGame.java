@@ -1,6 +1,7 @@
 package com.overclock.game;
 
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
@@ -42,7 +43,11 @@ public class OverclockGame extends Game {
         // extra mid-frame flushes.
         shapes = new ShapeRenderer(20000);
         font = new BitmapFont();
+        // The built-in font is a small bitmap; scaled up with the default
+        // nearest-neighbor filter it looks blocky. Linear filtering smooths it.
+        font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         font.getData().setScale(1.5f);
+        font.setUseIntegerPositions(false);
         Sfx.load();
         setScreen(new TitleScreen(this));
     }
