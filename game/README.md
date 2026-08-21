@@ -19,15 +19,15 @@ Requires a JDK 17 or newer. The Gradle wrapper downloads everything else on firs
 
 ```
 ./gradlew lwjgl3:jar
-# output: lwjgl3/build/libs/OVERCLOCK-1.1.0.jar
-java -jar lwjgl3/build/libs/OVERCLOCK-1.1.0.jar
+# output: lwjgl3/build/libs/OVERCLOCK-1.2.0.jar
+java -jar lwjgl3/build/libs/OVERCLOCK-1.2.0.jar
 ```
 
 ## Controls
 
 | Screen | Keys |
 |---|---|
-| Title | `ENTER` start, `I` instructions, `C` credits, `ESC` quit |
+| Title | `ENTER` start, `LEFT`/`RIGHT` difficulty, `I` instructions, `C` credits, `ESC` quit |
 | Gameplay | `WASD` move, mouse to aim (auto-fire). `ESC` abort to title |
 | Level up | `1` / `2` / `3` to pick an upgrade |
 | Game over | `R` run again, `T` title |
@@ -62,6 +62,7 @@ game/
 - **Player** (`entities/Player.java`): WASD movement clamped to the arena, mouse aim, auto-fire on a cooldown, i-frames on hit.
 - **Enemies + steering AI** (`entities/Enemy.java`, `systems/Steering.java`): three archetypes built from hand-rolled seek + separation. GRUNT (chaser), SWARM (fast, heavy separation), WISP (the flee type: hovers at mid-range, flees when cornered). No pathfinding library.
 - **Wave spawner + overclock ramp** (`systems/WaveManager.java`): the dynamic difficulty. Spawn rate, enemy stats, and the type mix all scale off a single run clock. Pooled enemies, hard cap for stable frame time.
+- **Difficulty settings** (`systems/Difficulty.java`): easy / normal / hard / meltdown, chosen on the title screen. Each sets the wave pacing, enemy ramp, and contact damage; hard is the original tuning, normal is the default. The choice is sent with the leaderboard submission and shown on the web leaderboard.
 - **Combat**: pooled bullets with pierce, circle-overlap collisions, contact damage.
 - **Leveling + upgrades** (`systems/Upgrade.java`): every few kills the world freezes and offers 3 of 7 upgrades (fire rate, damage, pierce, move/projectile speed, max HP, repair).
 - **Particles** (`fx/Particles.java`): muzzle flashes, hit sparks, death bursts.
@@ -98,8 +99,6 @@ per the course's academic-integrity rules.
 
 ## Known issues
 
-- Difficulty is fixed at "normal"; the difficulty field exists for the
-  leaderboard contract but there is no in-game selector.
 - The leaderboard requires a local PHP server; without one, submission shows a
   friendly offline message (by design, but scores are then not recorded).
 

@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.overclock.game.audio.Sfx;
 import com.overclock.game.screens.TitleScreen;
+import com.overclock.game.systems.Difficulty;
 
 /**
  * Entry point for OVERCLOCK. Extends {@link Game} so it can swap between
@@ -29,6 +30,9 @@ public class OverclockGame extends Game {
 
     /** Remembered pilot name so it carries between runs in one session. */
     public String pilotName = "";
+
+    /** Selected on the title screen; sticks for the whole session. */
+    public Difficulty difficulty = Difficulty.NORMAL;
 
     @Override
     public void create() {

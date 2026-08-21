@@ -30,6 +30,7 @@ public class InstructionsScreen extends BaseScreen {
         drawAt("Level up:   every few kills, choose 1 of 3 upgrades", x, 370f, NEON);
         drawAt("Danger:     bots deal contact damage; they do not shoot", x, 330f, HOT);
         drawAt("Goal:       last as long as you can; difficulty ramps over time", x, 290f, DIM);
+        drawAt("Modes:      easy / normal / hard / meltdown, picked on the title screen", x, 250f, DIM);
         drawCentered("[ESC]  back", 180f, HOT);
         game.batch.end();
     }

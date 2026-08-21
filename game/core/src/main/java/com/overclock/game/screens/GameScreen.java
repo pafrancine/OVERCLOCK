@@ -37,7 +37,7 @@ public class GameScreen extends BaseScreen {
         protected Bullet newObject() { return new Bullet(); }
     };
     private final Particles particles = new Particles();
-    private final WaveManager waves = new WaveManager(ARENA_W, ARENA_H);
+    private final WaveManager waves;
 
     private State state = State.PLAYING;
     private int kills = 0;
@@ -49,6 +49,7 @@ public class GameScreen extends BaseScreen {
 
     public GameScreen(OverclockGame game) {
         super(game);
+        waves = new WaveManager(ARENA_W, ARENA_H, game.difficulty);
     }
 
     /** Rising kill cost per level: 6, 9, 12, ... */
@@ -205,7 +206,7 @@ public class GameScreen extends BaseScreen {
         r.timeSurvived = waves.elapsed;
         r.wave = waves.wave();
         r.kills = kills;
-        r.difficulty = "normal";
+        r.difficulty = game.difficulty.id;
         Sfx.gameOver();
         game.setScreen(new GameOverScreen(game));
         dispose();
@@ -290,6 +291,7 @@ public class GameScreen extends BaseScreen {
         drawAt("WAVE  " + waves.wave(), 40f, 662f, HOT);
         drawAt("LVL   " + level + "   (" + killsTowardLevel + "/" + killsNeeded() + ")", 40f, 624f, DIM);
         drawAt("KILLS " + kills, 40f, 586f, DIM);
+        drawAt("MODE  " + game.difficulty.id, 40f, 548f, DIM);
         drawAt(String.format("HP  %d/%d", (int) Math.ceil(player.hp), (int) player.maxHp),
                 ARENA_W - 220f, 700f, NEON);
         game.batch.end();
